@@ -8,7 +8,8 @@ app:
     && (grep -qE '^APP_KEY="?[^"[:space:]]' .env || (echo; echo APP_KEY=pairrun-test-key-only-not-secret) >> .env)
     && (echo CACHE_DRIVER=file; echo QUEUE_CONNECTION=null) >> .env
     && sed -i "s/^    'providers' => \[/&\n        App\\\\Providers\\\\TracingServiceProvider::class,/" config/app.php
-    && npx --yes bun@latest install --frozen-lockfile && npx --yes bun@latest run build
+    && npm ci && npm run build
+  # (hand) build: npm, as in the app's CI and Dockerfile; its bun.lock is out of date.
   start: cd public && APP_ENV=production APP_DEBUG=false XDEBUG_MODE=off PHP_CLI_SERVER_WORKERS=8 php -S 127.0.0.1:$PORT ../vendor/laravel/framework/src/Illuminate/Foundation/resources/server.php
   services: docker-compose.pairrun-db.yml
   ready: /api/health
