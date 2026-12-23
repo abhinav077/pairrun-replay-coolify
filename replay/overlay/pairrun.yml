@@ -9,13 +9,16 @@ app:
     && (echo CACHE_DRIVER=file; echo QUEUE_CONNECTION=null) >> .env
     && sed -i "s/^    'providers' => \[/&\n        App\\\\Providers\\\\TracingServiceProvider::class,/" config/app.php
     && npm ci && npm run build
+    && php artisan migrate --force
+  # (hand) build: the migrations, because /api/health answers 503 until they have run, and
+  # pairrun seeds only after that page answers 200. The database is already up here.
   # (hand) build: npm, as in the app's CI and Dockerfile; its bun.lock is out of date.
   start: cd public && APP_ENV=staging APP_DEBUG=false XDEBUG_MODE=off PHP_CLI_SERVER_WORKERS=8 php -S 127.0.0.1:$PORT ../vendor/laravel/framework/src/Illuminate/Foundation/resources/server.php
   # (hand) start: `APP_ENV=staging`. With `production`, Laravel reads the repository's
   # `.env.production` instead of `.env`, and that one has no APP_KEY.
   services: docker-compose.pairrun-db.yml
   ready: /api/health
-  seed: php artisan migrate --force && php artisan db:seed --force && php artisan db:seed --class=PairrunSeeder --force
+  seed: php artisan db:seed --force && php artisan db:seed --class=PairrunSeeder --force
   database:
     service: db
     url_env: DATABASE_URL
