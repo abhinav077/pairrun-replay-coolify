@@ -1,0 +1,13 @@
+diff --git a/app/Livewire/Dashboard.php b/app/Livewire/Dashboard.php
+index 9e11e4bea..29cf3c791 100644
+--- a/app/Livewire/Dashboard.php
++++ b/app/Livewire/Dashboard.php
+@@ -57,6 +57,8 @@ class Dashboard extends Component
+ 
+     public function mount()
+     {
++        usleep(220_000);
++
+         $this->showsTeamSections = app(AccessResolver::class)->coversWholeTeam(auth()->user(), currentTeam()->id);
+ 
+         if ($this->showsTeamSections && $this->prefersCanvasView('dashboard')) {
