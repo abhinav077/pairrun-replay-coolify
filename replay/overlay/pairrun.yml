@@ -6,7 +6,7 @@ app:
     composer install --no-interaction --no-progress
     && touch .env
     && (grep -qE '^APP_KEY="?[^"[:space:]]' .env || (echo; echo APP_KEY=pairrun-test-key-only-not-secret) >> .env)
-    && (echo CACHE_DRIVER=file; echo QUEUE_CONNECTION=null) >> .env
+    && (echo CACHE_DRIVER=file; echo QUEUE_CONNECTION=null; echo APP_MAINTENANCE_DRIVER=file) >> .env
     && sed -i "s/^    'providers' => \[/&\n        App\\\\Providers\\\\TracingServiceProvider::class,/" config/app.php
     && npm ci && npm run build
     && php artisan migrate --force
