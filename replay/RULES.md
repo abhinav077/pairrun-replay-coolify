@@ -14,7 +14,7 @@ On real public apps in the languages pairrun added since 1.3.0:
 ## 2. What is tested
 
 - pairrun **1.4.0**, the Action pinned at commit `99a59b3aad90600bb88e4dbcd3afe7298ebcfcd6` with `pairrun-version: 1.4.0`.
-- Full mode, default settings, one machine, no `noise:` block, `ubuntu-24.04`, GitHub's free machines. The CPU model is recorded.
+- Full mode, default settings, one machine, no `noise:` block, `ubuntu-26.04` (deviation 1), GitHub's free machines. The CPU model is recorded.
 - Stacks in this order: Laravel, Rails, Django, Spring Boot, then Express (after M36, which changes setup for Node apps). If Express is measured with a later version, its row says so and it isn't pooled with the rest.
 
 ## 3. Picking the apps
@@ -73,4 +73,4 @@ Forks only (`pairrun-replay-<app>`), the project's own workflows removed. Nothin
 
 ## Deviations
 
-None yet.
+1. **23 Dec 2026, before any counted run:** the machine is `ubuntu-26.04`, not `ubuntu-24.04`. The workflow `pairrun init` writes uses `ubuntu-latest`, which is 26.04, so this is what users get. 24.04 has PHP 8.3 and all three Laravel apps need 8.4 or newer. Noticed after starting the untouched step on 24.04; it was started again on 26.04, and the 24.04 results are kept in `results/<app>/untouched-24.04`.

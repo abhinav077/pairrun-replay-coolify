@@ -26,7 +26,7 @@ permissions:
   contents: read
 jobs:
   plan:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     outputs:
       matrix: ${{ steps.plan.outputs.matrix }}
     steps:
@@ -46,7 +46,7 @@ jobs:
   replay:
     needs: plan
     if: needs.plan.outputs.matrix != '[]'
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 150
     strategy:
       fail-fast: false
@@ -129,7 +129,7 @@ jobs:
   collect:
     needs: replay
     if: ${{ always() && needs.replay.result != 'skipped' }}
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     permissions:
       contents: write
     concurrency:
