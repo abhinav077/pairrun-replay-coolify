@@ -1,0 +1,15 @@
+# Postgres for pairrun, written by `pairrun init`: pairrun starts one copy for
+# each side, sets app.database.url_env to its address, and resets it between runs.
+# Run it yourself with: docker compose -f docker-compose.pairrun-db.yml up -d
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: app
+      POSTGRES_DB: app
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U app -d app']
+      interval: 2s
+      timeout: 5s
+      retries: 30

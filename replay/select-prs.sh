@@ -21,7 +21,7 @@ branch=$2
 want=$3
 aa=${4:-5}
 
-skip_re='(\.md$|\.mdx$|^docs/|^\.github/|\.test\.|\.spec\.|__tests__/|^e2e/|^tests?/|^cypress/|^playwright/|^\.vscode/|^\.husky/|^\.changeset/|LICENSE|CODEOWNERS|\.gitignore$|\.editorconfig$|^\.devcontainer/)'
+skip_re='(\.md$|\.mdx$|^docs/|^\.github/|\.test\.|\.spec\.|__tests__/|^e2e/|^tests?/|^cypress/|^playwright/|^\.vscode/|^\.husky/|^\.changeset/|LICENSE|CODEOWNERS|\.gitignore$|\.editorconfig$|^\.devcontainer/|_spec\.rb$|_test\.(rb|py)$|(^|/)test_[^/]*\.py$|(^|/)(tests?|spec|e2e)/|/src/test/|(^|/)(locales?|lang|translations|i18n)/|\.po$|\.pot$|messages[_[:alnum:]]*\.properties$)'
 
 first_parent=$(mktemp)
 git rev-list --first-parent HEAD -n 5000 > "$first_parent"
@@ -35,11 +35,12 @@ gh api graphql --paginate -F owner="$owner" -F name="$name" -F branch="$branch" 
       pullRequests(states: MERGED, baseRefName: $branch, first: 50, after: $endCursor,
                    orderBy: {field: UPDATED_AT, direction: DESC}) {
         pageInfo { hasNextPage endCursor }
-        nodes { number title mergedAt mergeCommit { oid } commits { totalCount }
+        nodes { number title mergedAt author { __typename login } mergeCommit { oid } commits { totalCount }
                 files(first: 100) { nodes { path } } }
       }
     }
   }' --jq '.data.repository.pullRequests.nodes[]
+           | select(.author.__typename == "User" and (.author.login | endswith("bot") | not))
            | [.mergedAt, .number, .mergeCommit.oid, .commits.totalCount,
               ([.files.nodes[].path] | join(" ")), (.title | gsub("[\t\n]"; " "))] | @tsv' |
   head -n $((want * 6)) | sort -r | cut -f2- |
@@ -71,7 +72,7 @@ gh api graphql --paginate -F owner="$owner" -F name="$name" -F branch="$branch" 
     printf 'pr%s\t%s\t%s\t%s\t%s\n' "$number" "$number" "$base" "$merged" "$title"
   done
   for i in $(seq 1 "$aa"); do
-    printf 'aa%s\t-\t%s\t%s\t%s\n' "$i" "$newest" "$newest" "A/A: the newest merged commit against itself"
+    printf 'aa%02d\t-\t%s\t%s\t%s\n' "$i" "$newest" "$newest" "A/A: the newest merged commit against itself"
   done
   [ "$n" -gt 0 ] || { echo "select-prs: no pull requests found" >&2; exit 1; }
   echo "select-prs: $n pull requests, $aa A/A pairs; skipped $skipped_files (only ignored files), $skipped_history (not on $branch's first-parent history)" >&2

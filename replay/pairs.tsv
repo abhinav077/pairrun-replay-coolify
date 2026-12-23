@@ -1,0 +1,43 @@
+pr13033	13033	edff88a98e66369c1b3c8bc443e452bbb8367539	28de2d2097845284b28138e28c0683b8d73a10cb	fix(auth): send verification email after OAuth sign-up on Cloud
+pr12992	12992	99a4aef89ca6cd8fc72927fbef4689206cfcd2c2	3252428a7081a99f51f308e80a2e70c47dd0836a	fix(auth): allow user creation per OAuth provider
+pr12993	12993	19f2c79ef0721d009be0e516eb0140167f6e130c	99a4aef89ca6cd8fc72927fbef4689206cfcd2c2	fix(deployments): mark app running:healthy after health check passes
+pr12957	12957	feeb812163b2645daa5f02be6949dd4c90975279	421fe66d4aa8a1cbd89fa4e52f1776702663cbfe	fix(deploy): stop failed operations from taking the success path
+pr12951	12951	07da87721cae968cbcf25057e6dbe55634b81ddc	feeb812163b2645daa5f02be6949dd4c90975279	fix(new-application): check deploy key access before a repository scan
+pr12950	12950	60e65b0844051631ec586ab12ff817e19baafd67	07da87721cae968cbcf25057e6dbe55634b81ddc	fix(terminal): close the terminal socket when leaving the page with wire:navigate
+pr12955	12955	7b95772f56272c4b72d617aa92409ecfda96e960	60e65b0844051631ec586ab12ff817e19baafd67	fix(backups): show only the output of executions of the open schedule
+pr12953	12953	c8dccba013ca996485be99abed91c2215e839ad9	7b95772f56272c4b72d617aa92409ecfda96e960	fix(source): require update permission to test a Gitea or GitLab connection
+pr12954	12954	22c4181b22ae6026735081ee1897e2a527da64f1	c8dccba013ca996485be99abed91c2215e839ad9	fix(access): compare Docker image names with every resource of the team
+pr12965	12965	b1f2d36c915c9088c762840a8d79a8b39262b206	e02367eeb8f98fcd46995a8bf790ccbda698c88e	fix(subscription): make the contact us link work for team members
+aa01	-	28de2d2097845284b28138e28c0683b8d73a10cb	28de2d2097845284b28138e28c0683b8d73a10cb	A/A: the newest merged commit against itself
+aa02	-	28de2d2097845284b28138e28c0683b8d73a10cb	28de2d2097845284b28138e28c0683b8d73a10cb	A/A: the newest merged commit against itself
+aa03	-	28de2d2097845284b28138e28c0683b8d73a10cb	28de2d2097845284b28138e28c0683b8d73a10cb	A/A: the newest merged commit against itself
+aa04	-	28de2d2097845284b28138e28c0683b8d73a10cb	28de2d2097845284b28138e28c0683b8d73a10cb	A/A: the newest merged commit against itself
+aa05	-	28de2d2097845284b28138e28c0683b8d73a10cb	28de2d2097845284b28138e28c0683b8d73a10cb	A/A: the newest merged commit against itself
+aa06	-	28de2d2097845284b28138e28c0683b8d73a10cb	28de2d2097845284b28138e28c0683b8d73a10cb	A/A: the newest merged commit against itself
+aa07	-	28de2d2097845284b28138e28c0683b8d73a10cb	28de2d2097845284b28138e28c0683b8d73a10cb	A/A: the newest merged commit against itself
+aa08	-	28de2d2097845284b28138e28c0683b8d73a10cb	28de2d2097845284b28138e28c0683b8d73a10cb	A/A: the newest merged commit against itself
+aa09	-	28de2d2097845284b28138e28c0683b8d73a10cb	28de2d2097845284b28138e28c0683b8d73a10cb	A/A: the newest merged commit against itself
+aa10	-	28de2d2097845284b28138e28c0683b8d73a10cb	28de2d2097845284b28138e28c0683b8d73a10cb	A/A: the newest merged commit against itself
+aa11	-	28de2d2097845284b28138e28c0683b8d73a10cb	28de2d2097845284b28138e28c0683b8d73a10cb	A/A: the newest merged commit against itself
+aa12	-	28de2d2097845284b28138e28c0683b8d73a10cb	28de2d2097845284b28138e28c0683b8d73a10cb	A/A: the newest merged commit against itself
+aa13	-	28de2d2097845284b28138e28c0683b8d73a10cb	28de2d2097845284b28138e28c0683b8d73a10cb	A/A: the newest merged commit against itself
+aa14	-	28de2d2097845284b28138e28c0683b8d73a10cb	28de2d2097845284b28138e28c0683b8d73a10cb	A/A: the newest merged commit against itself
+aa15	-	28de2d2097845284b28138e28c0683b8d73a10cb	28de2d2097845284b28138e28c0683b8d73a10cb	A/A: the newest merged commit against itself
+aa16	-	28de2d2097845284b28138e28c0683b8d73a10cb	28de2d2097845284b28138e28c0683b8d73a10cb	A/A: the newest merged commit against itself
+aa17	-	28de2d2097845284b28138e28c0683b8d73a10cb	28de2d2097845284b28138e28c0683b8d73a10cb	A/A: the newest merged commit against itself
+aa18	-	28de2d2097845284b28138e28c0683b8d73a10cb	28de2d2097845284b28138e28c0683b8d73a10cb	A/A: the newest merged commit against itself
+aa19	-	28de2d2097845284b28138e28c0683b8d73a10cb	28de2d2097845284b28138e28c0683b8d73a10cb	A/A: the newest merged commit against itself
+aa20	-	28de2d2097845284b28138e28c0683b8d73a10cb	28de2d2097845284b28138e28c0683b8d73a10cb	A/A: the newest merged commit against itself
+aa21	-	28de2d2097845284b28138e28c0683b8d73a10cb	28de2d2097845284b28138e28c0683b8d73a10cb	A/A: the newest merged commit against itself
+aa22	-	28de2d2097845284b28138e28c0683b8d73a10cb	28de2d2097845284b28138e28c0683b8d73a10cb	A/A: the newest merged commit against itself
+aa23	-	28de2d2097845284b28138e28c0683b8d73a10cb	28de2d2097845284b28138e28c0683b8d73a10cb	A/A: the newest merged commit against itself
+aa24	-	28de2d2097845284b28138e28c0683b8d73a10cb	28de2d2097845284b28138e28c0683b8d73a10cb	A/A: the newest merged commit against itself
+aa25	-	28de2d2097845284b28138e28c0683b8d73a10cb	28de2d2097845284b28138e28c0683b8d73a10cb	A/A: the newest merged commit against itself
+aa26	-	28de2d2097845284b28138e28c0683b8d73a10cb	28de2d2097845284b28138e28c0683b8d73a10cb	A/A: the newest merged commit against itself
+aa27	-	28de2d2097845284b28138e28c0683b8d73a10cb	28de2d2097845284b28138e28c0683b8d73a10cb	A/A: the newest merged commit against itself
+aa28	-	28de2d2097845284b28138e28c0683b8d73a10cb	28de2d2097845284b28138e28c0683b8d73a10cb	A/A: the newest merged commit against itself
+aa29	-	28de2d2097845284b28138e28c0683b8d73a10cb	28de2d2097845284b28138e28c0683b8d73a10cb	A/A: the newest merged commit against itself
+aa30	-	28de2d2097845284b28138e28c0683b8d73a10cb	28de2d2097845284b28138e28c0683b8d73a10cb	A/A: the newest merged commit against itself
+aa31	-	28de2d2097845284b28138e28c0683b8d73a10cb	28de2d2097845284b28138e28c0683b8d73a10cb	A/A: the newest merged commit against itself
+aa32	-	28de2d2097845284b28138e28c0683b8d73a10cb	28de2d2097845284b28138e28c0683b8d73a10cb	A/A: the newest merged commit against itself
+aa33	-	28de2d2097845284b28138e28c0683b8d73a10cb	28de2d2097845284b28138e28c0683b8d73a10cb	A/A: the newest merged commit against itself
