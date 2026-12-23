@@ -1,0 +1,12 @@
+diff --git a/app/Livewire/Project/Resource/Index.php b/app/Livewire/Project/Resource/Index.php
+index fa60593c7..447ee5f4d 100644
+--- a/app/Livewire/Project/Resource/Index.php
++++ b/app/Livewire/Project/Resource/Index.php
+@@ -110,7 +110,6 @@ public function mount(): void
+ 
+         // Eager load relationships for applications
+         $this->applications = $this->environment->applications()->with([
+-            'tags',
+             'destination.server.settings',
+             'settings',
+         ])->get()->sortBy('name');
